@@ -18,8 +18,10 @@ The analysis config is how most of the parameters for a specific analysis are st
 * **Production_Modes** List of strings for the signal samples you want to make datacards from ex. ["ggH","VBF"]
 * **Event_Types** List of strings for the Event categories to make templates out of. ex ["Untagged","VBF1jTagged"]
 
- 
- ## Make All Templates
+## On-Shell Tree Tagger
+ This code loops over events in a given CJLST tree 
+
+## Make All Templates
 To make all of the templates needed for a given analysis do.
 
 `python3 MakeAllTemplates.py <Output Directory> <List of txt files with file paths to processed root trees>`
@@ -29,3 +31,4 @@ The naming of the txt file is important as well.
 
 Names should include one of the following strings ["signal","ew_bkg","gg4l_bkg","qq4l_bkg","ZX"] (case insensitive) and only include trees to be processed that way. Make sure the file paths include the year in the naming as well. 
 
+## Make Datacards for Combine
