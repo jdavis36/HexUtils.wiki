@@ -15,8 +15,17 @@ The analysis config is how most of the parameters for a specific analysis are st
 * **Discriminants_To_Calculate** List of Discriminant Strings to calculate and save to Trees ex. ["D_0minus_decay","D_CP_decay"]
 * **lumi** Dictionary of Lumi per year ex. {'2016':35.9,'2017':41.5,'2018':59.7}
 * **\<TagName\>_Discriminants** Dictionary of Discriminant names to associate with a given event tag. Including a list of bin boundaries associated with the name. ex. {"D_bkg":[0,.33,.66,1],"D_CP_decay":[-1,0,.66,1]}
-* **Signal_Types** List of strings for the signal samples you want to make datacards from ex. ["ggH","VBF"]
+* **Production_Modes** List of strings for the signal samples you want to make datacards from ex. ["ggH","VBF"]
 * **Event_Types** List of strings for the Event categories to make templates out of. ex ["Untagged","VBF1jTagged"]
 
  
- 
+ ## Make All Templates
+To make all of the templates needed for a given analysis do.
+
+`python3 MakeAllTemplates.py <Output Directory> <List of txt files with file paths to processed root trees>`
+
+The structure of each txt file should be a single path on each line.
+The naming of the txt file is important as well. 
+
+Names should include one of the following strings ["signal","ew_bkg","gg4l_bkg","qq4l_bkg","ZX"] (case insensitive) and only include trees to be processed that way. Make sure the file paths include the year in the naming as well. 
+
