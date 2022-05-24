@@ -19,7 +19,8 @@ The analysis config is how most of the parameters for a specific analysis are st
 * **Event_Types** List of strings for the Event categories to make templates out of. ex ["Untagged","VBF1jTagged"]
 
 ## On-Shell Tree Tagger
- This code loops over events in a given CJLST tree 
+This code loops over events in a given CJLST tree and returns a given tag.
+To submit this to condor to tag all of the trees in parallel submit the given condor submission script in the folder Condor_subs
 
 ## Make All Templates
 To make all of the templates needed for a given analysis do.
@@ -31,4 +32,25 @@ The naming of the txt file is important as well.
 
 Names should include one of the following strings ["signal","ew_bkg","gg4l_bkg","qq4l_bkg","ZX"] (case insensitive) and only include trees to be processed that way. Make sure the file paths include the year in the naming as well. 
 
+## Collect All Templates
+
+After making all of the templates one needs to combine all templates with a given tag and combine them separately.
+
+`python3 Collect_Templates.py <Input_Directory> <Output_Directory>`
+
+## Clean up the trees 
+
+We then need to clean up some of the output root files because they contain artifacts that the datacard maker may not parse correctly
+
+
+
+## Make Input Root File
+
+Once the templates are collected, we need to combine all of them into an input root file which in this case will make a fake data observed category.
+
+`python3 MakeInputRoot_OnShell.py <Output_Directory> <Input_Directory>`
+
+The Input Directory in this place is the directory containing all of the Collected Templates 
+
 ## Make Datacards for Combine
+
