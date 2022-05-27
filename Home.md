@@ -42,7 +42,7 @@ After making all of the templates one needs to combine all templates with a give
 
 We then need to clean up some of the output root files because they contain artifacts that the datacard maker may not parse correctly
 
-
+python3 Clean_Trees.py <Input_Directory> 
 
 ## Make Input Root File
 
